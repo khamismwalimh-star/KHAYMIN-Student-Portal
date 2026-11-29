@@ -1,5 +1,5 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { checkBackend } from "./api";
 import { supabase } from "./supabase";
 import "./App.css";
 
@@ -8,6 +8,12 @@ function App() {
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [activePage, setActivePage] = useState("Dashboard");
+  const [backendStatus, setBackendStatus] = useState("Checking...");
+  useEffect(() => {
+  checkBackend()
+    .then((data) => setBackendStatus(data.message))
+    .catch(() => setBackendStatus("Backend connection failed"));
+}, []);
 
   const menu = [
     "Dashboard",
@@ -160,6 +166,9 @@ function App() {
             <div className="welcome">
               <h2>Welcome, {studentId}!</h2>
               <p>Welcome to your student academic portal.</p>
+              <p>
+  Backend Status: {backendStatus}
+</p>
             </div>
             <div className="student-info">
   <h3>Student Information</h3>
